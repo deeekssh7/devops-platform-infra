@@ -15,7 +15,7 @@ resource "helm_release" "argocd" {
   ]
 }
 
-resource "kubernetes_namespace" "retail_store" {
+resource "kubernetes_namespace_v1" "retail_store" {
   metadata {
     name = "retail-store"
   }
