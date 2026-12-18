@@ -6,12 +6,12 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/deeekssha7/devops-platform-infra
+    repoURL: https://github.com/deeekssh7/devops-platform-infra
     targetRevision: main
     path: helm/ui
     helm:
       valueFiles:
-        -../values-ui.yaml
+        - ../values-ui.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: retail-store
