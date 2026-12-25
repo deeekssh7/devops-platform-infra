@@ -1,5 +1,5 @@
 image:
-  repository: public.ecr.aws/aws-containers/retail-store-sample-catalog
+  repository: 292875192099.dkr.ecr.ap-south-1.amazonaws.com/retail-store-sample-catalog
   pullPolicy: IfNotPresent
   tag: ""
 
