@@ -9,7 +9,7 @@ mysql:
 app:
   persistence:
     provider: mysql
-    endpoint: "REPLACE_AFTER_TERRAFORM_APPLY:3306"
+    endpoint: "devops-dev-catalog-mysql.cdwqay4kgp8s.ap-south-1.rds.amazonaws.com:3306"
     database: "catalogdb"
     secret:
       create: false
@@ -34,8 +34,8 @@ autoscaling:
   targetCPUUtilizationPercentage: 80
   targetMemoryUtilizationPercentage: 80
 
-nodeSelector:
-  karpenter.sh/capacity-type: spot
+# nodeSelector:
+#   karpenter.sh/capacity-type: spot
 
 topologySpreadConstraints:
   - maxSkew: 1
@@ -57,5 +57,5 @@ podDisruptionBudget:
   enabled: false
 
 opentelemetry:
-  enabled: true
-  instrumentation: "default-instrumentation"
+  enabled: false
+  # instrumentation: "default-instrumentation"
