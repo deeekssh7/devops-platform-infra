@@ -1,11 +1,11 @@
+
 name: Build and Push Checkout Service to ECR
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
     paths:
       - "src/checkout/**"
-      #- ".github/workflows/build-push-checkout.yaml"
 
 permissions:
   id-token: write
@@ -36,3 +36,37 @@ jobs:
       - name: Define image tags
         id: vars
         run: |
+          SHA_TAG=sha-${GITHUB_SHA::7}
+          IMAGE_BASE="${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}"
+          echo "IMAGE_BASE=$IMAGE_BASE" >> $GITHUB_ENV
+          echo "TAGS=latest $SHA_TAG" >> $GITHUB_ENV
+          echo "Using tags: latest and $SHA_TAG"
+
+      - name: Build and push Docker images
+        run: |
+          for tag in $TAGS; do
+            IMAGE_URI="$IMAGE_BASE:$tag"
+            echo "Building and pushing $IMAGE_URI"
+            docker build -t $IMAGE_URI src/checkout
+            docker push $IMAGE_URI
+          done
+
+      - name: Setup Git auth using GITHUB_TOKEN
+        run: |
+          git config --global user.name "ci-bot"
+          git config --global user.email "ci-bot@github.com"
+          git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+
+      - name: Update Helm values file with new image tag
+        run: |
+          sed -i "s|^  tag: .*|  tag: sha-${GITHUB_SHA::7}|" helm/values-checkout.yaml
+          git diff --quiet || (
+            git add helm/values-checkout.yaml
+            git commit -m "ci: update checkout image tag to sha-${GITHUB_SHA::7}"
+            git push origin main
+          )
+
+      - name: CI Complete
+        run: |
+          echo "Image push and Git update done"
+          echo "Tags used: $TAGS"
