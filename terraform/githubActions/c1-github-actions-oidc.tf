@@ -19,7 +19,7 @@ resource "aws_iam_role" "github_actions" {
       Action = "sts:AssumeRoleWithWebIdentity"
       Condition = {
         StringLike = {
-          "token.actions.githubusercontent.com:sub" = "repo:deeekssha7/devops-platform-infra:*"
+          "token.actions.githubusercontent.com:sub" = "repo:deeekssh7/devops-platform-infra:*"
         }
       }
     }]
