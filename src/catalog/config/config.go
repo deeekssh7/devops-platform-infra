@@ -43,3 +43,4 @@ type OpenSearchConfiguration struct {
 	Password      string `env:"RETAIL_CATALOG_SEARCH_OS_PASSWORD"`
 	TLSSkipVerify bool   `env:"RETAIL_CATALOG_SEARCH_OS_TLS_SKIP_VERIFY,default=false"`
 }
+// hi

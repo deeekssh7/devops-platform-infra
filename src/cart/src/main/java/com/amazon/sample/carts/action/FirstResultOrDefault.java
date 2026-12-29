@@ -39,3 +39,4 @@ public class FirstResultOrDefault<T> implements Supplier<T> {
     return collection.stream().findFirst().orElseGet(nonePresent);
   }
 }
+// hi
